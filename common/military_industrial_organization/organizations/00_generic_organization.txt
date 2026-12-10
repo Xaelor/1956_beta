@@ -15,7 +15,7 @@ generic_tank_organization = {
 	icon = GFX_idea_generic_tank_manufacturer_1
 
 	allowed = {
-		NOT = { tag = GER tag = ENG tag = SOV tag = FRA tag = ITA tag = JAP tag = USA tag = BEL tag = CZE tag = ROM original_tag = AUS tag = HUN tag = LUX tag = ARG tag = MAL tag = INS tag = DEN tag = LIT tag = LAT tag = EST tag = IRE tag = SPR tag = BRA}
+		NOT = { tag = GER tag = ENG tag = SOV tag = FRA tag = ITA tag = JAP tag = USA tag = BEL tag = CZE tag = ROM original_tag = AUS tag = HUN tag = LUX tag = ARG tag = MAL tag = INS tag = DEN tag = LIT tag = LAT tag = EST tag = IRE tag = SPR tag = BRA tag = UKR }
 		NOT = {
 			AND = {
 				tag = POL
@@ -51,6 +51,16 @@ generic_tank_organization = {
 			AND = {
 				OR = { tag = FIN tag = NOR tag = SWE }
 				has_dlc = "Arms Against Tyranny"
+			}
+		}
+		NOT = {
+			AND = {
+				OR = {
+					original_tag = PER
+					original_tag = IRQ
+					original_tag = RAJ
+				}
+				has_dlc = "Graveyard of Empires"
 			}
 		}
 	}
@@ -2448,8 +2458,10 @@ generic_escort_ship_organization = {
 			tag = HBC
 			tag = ENG
 			tag = HUN
+			tag = FRA
 			original_tag = POR
 			tag = AFG
+			tag = UKR
 		}
 		NOT = {
 			AND = {
@@ -3931,7 +3943,7 @@ generic_general_aircraft_organization = {
 	icon = GFX_idea_generic_air_manufacturer_1
 
 	allowed = {
-		NOT = { OR = { tag = GER tag = ENG tag = SOV tag = FRA tag = ITA tag = JAP tag = USA tag = CAN tag = YUG tag = ROM tag = CZE tag = HUN tag = CHI tag = MAN tag = HOL tag = INS tag = BUL tag = GRE tag = TUR tag = LAT tag = LIT original_tag = AUS tag = LUX tag = KOR tag = RAJ tag = AST tag = MEX tag = BRA} }
+		NOT = { OR = { tag = GER tag = ENG tag = SOV tag = FRA tag = ITA tag = JAP tag = USA tag = CAN tag = YUG tag = ROM tag = CZE tag = HUN tag = CHI tag = MAN tag = HOL tag = INS tag = BUL tag = GRE tag = TUR tag = LAT tag = LIT original_tag = AUS tag = LUX tag = KOR tag = RAJ tag = AST tag = MEX tag = BRA tag = UKR } }
 		NOT = { tag = SPR tag = SPA tag = SPB tag = SPC tag = SPD tag = MAL tag = IRE tag = SIA tag = PHI }
 		NOT = {
 			AND = {
@@ -5506,6 +5518,10 @@ generic_naval_aircraft_organization = {
 		production_bonus = {
 			production_capacity_factor = 0.05
 		}
+
+		equipment_bonus = {
+			naval_strike_attack = 0.05
+		}
 	}
 
 	trait = {
@@ -5517,6 +5533,8 @@ generic_naval_aircraft_organization = {
 
 		equipment_bonus = {
 			reliability = 0.05
+			surface_detection = 0.05
+			sub_detection = 0.05
 		}
 	}
 
@@ -5555,44 +5573,27 @@ generic_naval_aircraft_organization = {
 
 		equipment_bonus = {
 			maximum_speed = 0.05
+			naval_strike_attack = 0.05
 		}
 	}
 
 	trait = {
-		token = generic_mio_trait_high_speed_torpedo_release # could be evasion against ships too
+		token = generic_mio_trait_high_speed_torpedo_release
 		name = generic_mio_trait_high_speed_torpedo_release
-		icon = GFX_generic_mio_trait_icon_torpedo_attack
-
-		position = { x=0 y=1 }
-		relative_position_id = generic_mio_trait_patrol_fuel_tanks
-
-		any_parent = { generic_mio_trait_patrol_fuel_tanks generic_mio_trait_internal_torpedo_mountings }
-
-		mutually_exclusive = { generic_mio_trait_radio_navigation_patrolling }
-
-		limit_to_equipment_type = { small_plane_naval_bomber_airframe mio_cat_eq_all_cv_aircraft large_plane_maritime_patrol_plane_airframe }
-
-		equipment_bonus = {
-			naval_strike_targetting = 0.05
-		}
-	}	
-
-	trait = {
-		token = generic_mio_trait_radio_navigation_patrolling
-		name = generic_mio_trait_radio_navigation_patrolling
 		icon = GFX_generic_mio_trait_icon_surface_detection
 
-		position = { x=2 y=1 }
+		position = { x=1 y=1 }
 		relative_position_id = generic_mio_trait_patrol_fuel_tanks
 
 		any_parent = { generic_mio_trait_patrol_fuel_tanks generic_mio_trait_internal_torpedo_mountings }
 
 		limit_to_equipment_type = { small_plane_naval_bomber_airframe cv_small_plane_naval_bomber_airframe }
 
-		mutually_exclusive = { generic_mio_trait_high_speed_torpedo_release }
-
 		equipment_bonus = {
 			surface_detection = 0.05
+			sub_detection = 0.05
+			naval_strike_attack = 0.05
+			naval_strike_targetting = 0.05
 		}
 	}
 
@@ -5660,6 +5661,7 @@ generic_naval_aircraft_organization = {
 
 		equipment_bonus = {
 			air_attack = 0.05
+			air_ground_attack = 0.05
 		}
 	}
 
@@ -5674,14 +5676,15 @@ generic_naval_aircraft_organization = {
 		all_parents = { generic_mio_strength_wing_design }
 
 		equipment_bonus = {
-			air_ground_attack = 0.05
+			naval_strike_attack = 0.05
+			naval_strike_targetting = 0.05
 		}
 	}
 
 	trait = {
 		token = generic_mio_air_cooled_engines
 		name = generic_mio_air_cooled_engines
-		icon = GFX_generic_mio_department_icon_plane_cv_naval_bomber_engine
+		icon = GFX_generic_mio_trait_icon_reliability
 
 		position = { x=3 y=1 }
 		relative_position_id = generic_mio_trait_navigation_equipment
@@ -5743,7 +5746,7 @@ generic_naval_aircraft_organization = {
 	trait = {
 		token = generic_mio_advanced_materials
 		name = generic_mio_advanced_materials
-		icon = GFX_generic_mio_department_icon_plane_cv_naval_bomber_production
+		icon = GFX_generic_mio_trait_icon_build_cost_ic
 
 		position = { x=0 y=1 }
 		relative_position_id = generic_mio_water_injection
@@ -6723,7 +6726,7 @@ generic_artillery_organization = {
 	icon = GFX_idea_generic_artillery_manufacturer_2
 
 	allowed = {
-		NOT = { OR = { tag = GER tag = ENG tag = SOV tag = FRA tag = ITA tag = USA tag = JAP tag = BEL tag = CZE tag = ROM tag = MEX tag = ISR original_tag = AUS tag = HUN tag = YUG tag = LUX tag = URG tag = VEN tag = PRU tag = ARG tag = MAL tag = INS tag = PHI tag = SIA tag = FRI tag = BLR tag = KOR tag = BRA} }
+		NOT = { OR = { tag = GER tag = ENG tag = SOV tag = FRA tag = ITA tag = USA tag = JAP tag = BEL tag = CZE tag = ROM tag = MEX tag = ISR original_tag = AUS tag = HUN tag = YUG tag = LUX tag = URG tag = VEN tag = PRU tag = ARG tag = MAL tag = INS tag = PHI tag = SIA tag = FRI tag = BLR tag = KOR tag = BRA tag = UKR } }
 		NOT = {
 			AND = {
 				tag = POL
@@ -7098,7 +7101,7 @@ generic_infantry_equipment_organization = {
 	icon = GFX_idea_generic_infantry_equipment_manufacturer_2
 
 	allowed = {
-		NOT = { OR = { tag = GER tag = ENG tag = SOV tag = FRA tag = ITA tag = JAP tag = USA tag = BEL tag = CZE tag = HUN tag = YUG tag = ROM tag = MEX tag = TUR tag = EST tag = ISR original_tag = AUS tag = LIE  tag = LUX tag = URG tag = COL tag = VEN tag = PER  tag = PRU tag = ARG tag = MAL tag = IRE tag = PHI tag = SIA tag = FRI tag = BLR tag = KOR tag = BRA} }
+		NOT = { OR = { tag = GER tag = ENG tag = SOV tag = FRA tag = ITA tag = JAP tag = USA tag = BEL tag = CZE tag = HUN tag = YUG tag = ROM tag = MEX tag = TUR tag = EST tag = ISR original_tag = AUS tag = LIE  tag = LUX tag = URG tag = COL tag = VEN tag = PER  tag = PRU tag = ARG tag = MAL tag = IRE tag = PHI tag = SIA tag = FRI tag = BLR tag = KOR tag = BRA tag = UKR tag = ELS } }
 		NOT = {
 			AND = {
 				tag = POL
@@ -7727,7 +7730,7 @@ generic_motorized_mechanized_organization = {
 	icon = GFX_idea_generic_motorized_equipment_manufacturer_3
 
 	allowed = {
-		NOT = { OR = { tag = GER tag = ENG tag = SOV tag = FRA tag = ITA tag = JAP tag = USA tag = CZE tag = ROM tag = MEX tag = ISR original_tag = AUS tag = HUN tag = YUG tag = LIE tag = URG tag = VEN tag = BEL tag = PRU tag = AST tag = NZL tag = ARG tag = CAN tag = MAL tag = INS tag = IRE tag = PHI tag = FRI tag = SIA tag = BLR tag = KOR tag = BRA tag = LUX} }
+		NOT = { OR = { tag = GER tag = ENG tag = SOV tag = FRA tag = ITA tag = JAP tag = USA tag = CZE tag = ROM tag = MEX tag = ISR original_tag = AUS tag = HUN tag = YUG tag = LIE tag = URG tag = VEN tag = BEL tag = PRU tag = AST tag = NZL tag = ARG tag = CAN tag = MAL tag = INS tag = IRE tag = PHI tag = FRI tag = SIA tag = BLR tag = KOR tag = BRA tag = LUX tag = UKR } }
 		NOT = {
 			AND = {
 				tag = POL
@@ -8672,7 +8675,7 @@ generic_train_organization_r56_NSB = {
 	icon = GFX_idea_generic_train_manufacturer_r56
 
 	allowed = {
-		NOT = { OR = { tag = GER tag = ENG tag = SOV tag = FRA tag = ITA tag = JAP tag = USA tag = BEL tag = ROM tag = ISR original_tag = AUS tag = YUG tag = LUX tag = MAL tag = INS tag = ARG tag = BRA tag = POR tag = SPR tag = HUN tag = ALB tag = SIA tag = FRI tag = PHI tag = BLR tag = LAT tag = MEX } }
+		NOT = { OR = { tag = GER tag = ENG tag = SOV tag = FRA tag = ITA tag = JAP tag = USA tag = BEL tag = ROM tag = ISR original_tag = AUS tag = YUG tag = LUX tag = MAL tag = INS tag = ARG tag = BRA tag = POR tag = SPR tag = HUN tag = ALB tag = SIA tag = FRI tag = PHI tag = BLR tag = LAT tag = MEX tag = UKR tag = ELS tag = GUA } }
 		NOT = {
 			AND = {
 				tag = POL
@@ -8969,8 +8972,15 @@ generic_helicopter_organization = {
 	icon = GFX_idea_generic_helicopter_1
 
 	allowed = {
-		always = no # Archetype only - countries using it have their own verisons
+		#always = yes # changed # Archetype only - countries using it have their own verisons	
+		
 		has_dlc = "Gotterdammerung"
+	}
+
+	visible = {
+		owner = {
+			has_country_flag = r56_generic_helicopter_company_flag
+		}  
 	}
 
 	equipment_type = { helicopter_equipment }
@@ -9099,7 +9109,6 @@ generic_helicopter_organization = {
 		}
 	}
 }
-
 
 ##       ####  ######  ########     #######  ########     ######  ########    ###    ########  ######
 ##        ##  ##    ##    ##       ##     ## ##          ##    ##    ##      ## ##      ##    ##    ##

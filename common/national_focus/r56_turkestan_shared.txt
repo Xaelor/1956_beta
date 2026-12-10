@@ -1264,7 +1264,18 @@
 	shared_focus = {
 		id = TRK_State_Matter
 		text = GEN_State_Matter
-		icon = GFX_focus_generic_self_management
+		icon = {
+			GFX_focus_AFG_develop_tajikistan = {
+				original_tag = TAJ
+			}
+			GFX_focus_AFG_develop_turkmenistan = {
+				original_tag = TMS
+			}	
+			GFX_focus_AFG_develop_uzbekistan = {
+				original_tag = UZB
+			}			
+			GFX_focus_generic_self_management = yes
+		}
 		x = 65
 		y = 0
 		cost = 10
@@ -1299,7 +1310,7 @@
 				factor = 0
 				AND = {
 					is_historical_focus_on = yes
-					is_puppet = yes
+					is_subject = yes
 					NOT = {
 						OVERLORD = {
 							OR = {
@@ -1334,7 +1345,7 @@
 				factor = 0.01
 				AND = {
 					is_historical_focus_on = no
-					is_puppet = yes
+					is_subject = yes
 					NOT = {
 						OVERLORD = {
 							OR = {
@@ -1349,7 +1360,7 @@
 				factor = 0.02
 				AND = {
 					is_historical_focus_on = no
-					is_puppet = no
+					is_subject = no
 					OR = {
 						has_government = democratic
 						has_government = communism
@@ -1630,7 +1641,7 @@
 				factor = 0
 				AND = {
 					is_historical_focus_on = yes
-					is_puppet = yes
+					is_subject = yes
 					OVERLORD = {
 						OR = {
 							has_government = fascism
@@ -1655,7 +1666,7 @@
 				factor = 0.01
 				AND = {
 					is_historical_focus_on = no
-					is_puppet = yes
+					is_subject = yes
 					OVERLORD = {
 						OR = {
 							has_government = fascism
@@ -1668,7 +1679,7 @@
 				factor = 0.2
 				AND = {
 					is_historical_focus_on = no
-					is_puppet = no
+					is_subject = no
 					OR = {
 						has_government = fascism
 						has_government = communism
@@ -1717,7 +1728,7 @@
 				factor = 0
 				AND = {
 					is_historical_focus_on = yes
-					is_puppet = yes
+					is_subject = yes
 					NOT = {
 						OVERLORD = {
 							has_government = neutrality
@@ -1738,7 +1749,7 @@
 				factor = 0.1
 				AND = {
 					is_historical_focus_on = no
-					is_puppet = no
+					is_subject = no
 					NOT = {
 						has_government = neutrality							
 					}	
@@ -2385,7 +2396,7 @@
 				factor = 0
 				AND = {
 					is_historical_focus_on = yes
-					is_puppet = yes
+					is_subject = yes
 					NOT = {
 						OVERLORD = {
 							has_government = democratic
@@ -2408,7 +2419,7 @@
 				factor = 0.1
 				AND = {
 					is_historical_focus_on = no
-					is_puppet = yes
+					is_subject = yes
 					NOT = {
 						OVERLORD = {
 							has_government = democratic
@@ -2420,7 +2431,7 @@
 				factor = 0.2
 				AND = {
 					is_historical_focus_on = no
-					is_puppet = no
+					is_subject = no
 					NOT = {
 						has_government = democratic							
 					}	
@@ -2933,7 +2944,7 @@
 
 	shared_focus = {
 		id = TRK_ethnic_collaboration
-		icon = GFX_goal_generic_national_unity
+		icon = GFX_focus_generic_befriend_basmachi
 		cost = 10
 		prerequisite = {
 			focus = TRK_connect_the_cities

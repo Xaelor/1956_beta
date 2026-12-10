@@ -3278,7 +3278,7 @@ country_event = {
 				state = 1126
 			}
 		}
-		set_province_name = { id = 7381 name = INA_NATIONALIZED_VICTORY_POINTS_7381 }
+		set_province_name = { id = 7381 name = JVA_VICTORY_POINTS_7381 }
 		set_province_name = { id = 13520 name = VICTORY_POINTS_13520 }
 		set_province_name = { id = 12371 name = INS_INDEPENDENT_VICTORY_POINTS_12371 }
 		set_province_name = { id = 4361 name = INS_INDEPENDENT_VICTORY_POINTS_4361 }
@@ -3316,6 +3316,7 @@ country_event = {
 		}
 		hidden_effect = {
 			retire_character = INS_bonifacius_cornelis_de_jonge
+			set_country_flag = INS_de_jonge_resigned
 		}
 	}
 }

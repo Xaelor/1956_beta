@@ -2289,6 +2289,27 @@ ideas = {
 				navy_chief_cost_factor = -0.33 
 			}
 		}
+		ENG_centralism = {
+
+			picture = NOR_sivog
+			
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = no
+			}
+
+			removal_cost = -1
+			
+			modifier = {
+				command_power_gain_mult = 0.1
+				army_leader_cost_factor = -0.1
+				military_leader_cost_factor = -0.1
+				political_power_gain = 0.15
+			}
+		}
 	}
 	
 	naval_manufacturer = {
@@ -2729,6 +2750,34 @@ ideas = {
 			traits = { artillery_manufacturer }
 			
 			modifier = {
+			}
+		}
+		ENG_cierva_autogiro_company = {
+
+			name = ENG_cierva_autogiro_company_organization
+
+			picture = GFX_idea_generic_helicopter_1
+
+			allowed = {
+				tag = ENG
+				tag = SCO           
+				
+				has_dlc = "Gotterdammerung"
+			}
+
+            visible = {
+
+            }
+
+			research_bonus = {
+				support_tech = 0.05
+				air_equipment = 0.05
+			}
+
+			traits = { helicopter_equipment_manufacturer }
+
+			ai_will_do = {
+				factor = 0
 			}
 		}
 	}

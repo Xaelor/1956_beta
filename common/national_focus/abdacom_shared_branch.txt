@@ -10,7 +10,7 @@
 	### UK OFFSET START ###
 
 	offset = {
-		x = 13
+		x = 26
 		y = 0
 		trigger = { tag = ENG }
 	}
@@ -192,7 +192,7 @@
 
 	### FRANCE OFFSET START ###
 	offset = {
-		x = 19
+		x = 22
 		y = 0
 		trigger = { tag = FRA }
 	}
@@ -236,7 +236,7 @@
 	}
 
 	offset = {
-		x = -20
+		x = -18
 		y = 0
 		trigger = {
 			tag = FRA
